@@ -1,0 +1,23 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowViewAccountInfo",
+        "Effect": "Allow",
+        "Action": [
+          "iam:GetAccountPasswordPolicy",
+          "iam:GetAccountSummary"
+        ],
+        "Resource": "*"
+      },
+      {
+        "Sid": "AllowManageOwnPassword",
+        "Effect": "Allow",
+        "Action": [
+          "iam:ChangePassword",
+          "iam:GetUser"
+        ],
+        "Resource": "arn:aws:iam::*:user/${aws:username}"
+      }
+    ]
+  }

@@ -29,4 +29,63 @@ Allows full access to the admin.
 Allows IAM users to assume specific roles using sts:AssumeRole.
 
 # 7. User Role Trust Policy
-Allows a specific IAM user to assume a role.
+Allows a specific IAM user to assume a role. Must attach trust relationship policy on the role, without
+this user cannot switch to the role. 
+
+# 8. VPC Read Only
+
+Allows viewing:
+
+- VPCs
+- Subnets
+- Route tables
+- Security groups
+
+# 9. Cloudwatch Read Only
+
+Allows viewing CloudWatch metrics, logs, and alarms.
+
+# 10. Allow Access to Specific S3 Bucket
+Restricts S3 access to a single bucket.
+
+# 11. EC2 Trust Policy
+Allows EC2 instances to assume an IAM role.
+
+# 12. Cross Account Policy
+Allows only intended role/user from other account to assume the role. 
+
+*** for security purpose please don't allow administrator access so that external user don't have full 
+control over your aws account and only intended and trusted role or the user can gain access.
+Also user must be authorized to perform sts:AssumeRole in the source account. Both must exist
+
+
+
+# Security Principles Demonstrated
+This repository follows AWS security best practices.
+
+Principle of Least Privilege
+-Users receive only the permissions required for their tasks.
+
+Explicit Deny
+-Certain actions are explicitly denied to prevent accidental misuse.
+
+Resource-Level Permissions
+Access can be limited to specific:
+-S3 buckets
+-EC2 instances
+-folders
+-IAM roles
+
+Role-Based Access
+-Instead of giving users permanent permissions, users assume roles when needed.
+
+
+# Tools Used:
+
+-AWS Management Console
+-AWS IAM
+-VS Code
+-Git
+-GitHub
+
+
